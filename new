@@ -1,0 +1,200 @@
+-- 1. Users & Authentication
+users
+├── id (UUID)
+├── employee_id
+├── email
+├── phone
+├── password_hash
+├── role_id
+├── department_id
+├── is_active
+└── email_verified_at
+
+roles
+├── id
+├── name (Staff, Supervisor, HR, Admin)
+└── permissions (JSON)
+
+-- 2. Staff Profiles
+staff_profiles
+├── user_id
+├── full_name
+├── date_of_joining
+├── employment_type (Full-time, Part-time, Contract)
+├── position
+├── salary_grade
+└── emergency_contact
+
+-- 3. Departments & Structure
+departments
+├── id
+├── name
+├── code
+└── parent_id (for hierarchy)
+
+-- 4. Shift Management
+shifts
+├── id
+├── name (Morning, Night, Rotating)
+├── start_time
+├── end_time
+├── break_duration
+└── color_code
+
+shift_patterns
+├── id
+├── name (e.g., "4-on-3-off")
+└── pattern_array (JSON sequence)
+
+-- 5. Duty Roster Engine
+duty_rosters
+├── id
+├── date
+├── shift_id
+├── user_id
+├── status (Scheduled, Completed, Cancelled)
+├── is_overtime
+└── notes
+
+roster_rules
+├── id
+├── rule_type (max_hours, min_rest, max_consecutive)
+├── condition
+└── value
+
+-- 6. Leave Management
+leave_types
+├── id
+├── name (Sick, Annual, Emergency)
+├── max_days
+├── carry_over
+└── requires_document
+
+leave_applications
+├── id
+├── user_id
+├── leave_type_id
+├── start_date
+├── end_date
+├── reason
+├── document_path
+├── status (Pending, Approved, Rejected)
+└── approver_comments
+
+leave_balances
+├── user_id
+├── leave_type_id
+├── year
+├── entitled
+├── taken
+└── balance
+
+-- 7. Attendance Tracking
+attendance_logs
+├── id
+├── user_id
+├── roster_id
+├── check_in
+├── check_out
+├── total_hours
+├── late_minutes
+└── status (Present, Absent, Half-day)
+
+-- 8. Grievance System
+grievance_categories
+├── id
+└── name (Harassment, Policy, Facilities)
+
+grievances
+├── id
+├── ticket_number
+├── user_id
+├── category_id
+├── subject
+├── description
+├── priority (Low, Medium, High)
+├── status (Open, Investigating, Resolved)
+└── is_confidential
+
+grievance_comments
+├── grievance_id
+├── user_id
+├── comment
+└── is_internal_note
+
+-- 9. Payroll Integration
+salary_components
+├── id
+├── name (Basic, HRA, Travel, Bonus)
+└── type (Earning, Deduction)
+
+payslips
+├── id
+├── payroll_period (YYYY-MM)
+├── user_id
+├── gross_salary
+├── total_deductions
+├── net_salary
+└── payment_date
+
+payslip_items
+├── payslip_id
+├── component_id
+├── amount
+└── calculation_formula
+
+-- 10. Disciplinary System
+warning_types
+├── id
+└── name (Verbal, Written, Final)
+
+disciplinary_actions
+├── id
+├── case_number
+├── user_id
+├── warning_type_id
+├── incident_date
+├── description
+├── action_taken
+├── document_path
+└── valid_until
+
+-- 11. Performance Management
+competency_frameworks
+├── id
+├── role_id
+├── skill_category
+└── required_proficiency
+
+staff_competencies
+├── user_id
+├── competency_id
+├── self_rating
+├── supervisor_rating
+└── last_assessed
+
+performance_reviews
+├── id
+├── user_id
+├── review_period
+├── overall_rating
+├── strengths
+├── improvement_areas
+└── training_recommendations
+
+-- 12. Audit & Security
+audit_logs
+├── id
+├── user_id
+├── action (Create, Update, Delete, Login)
+├── table_name
+├── record_id
+├── old_values
+├── new_values
+└── ip_address
+
+login_attempts
+├── ip_address
+├── user_id
+├── success
+└── attempted_at
